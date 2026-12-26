@@ -55,8 +55,9 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                     selected: _selectedFilter == OrderStatus.completed,
                     onSelected: (selected) {
                       setState(() {
-                        _selectedFilter =
-                            selected ? OrderStatus.completed : null;
+                        _selectedFilter = selected
+                            ? OrderStatus.completed
+                            : null;
                       });
                     },
                   ),
@@ -65,8 +66,9 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                     selected: _selectedFilter == OrderStatus.cancelled,
                     onSelected: (selected) {
                       setState(() {
-                        _selectedFilter =
-                            selected ? OrderStatus.cancelled : null;
+                        _selectedFilter = selected
+                            ? OrderStatus.cancelled
+                            : null;
                       });
                     },
                   ),
@@ -75,8 +77,9 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                     selected: _selectedFilter == OrderStatus.archived,
                     onSelected: (selected) {
                       setState(() {
-                        _selectedFilter =
-                            selected ? OrderStatus.archived : null;
+                        _selectedFilter = selected
+                            ? OrderStatus.archived
+                            : null;
                       });
                     },
                   ),
@@ -85,7 +88,10 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
               const SizedBox(height: 12),
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -106,9 +112,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
             ],
           ),
         ),
-        Expanded(
-          child: _buildOrdersList(),
-        ),
+        Expanded(child: _buildOrdersList()),
       ],
     );
   }
@@ -141,8 +145,8 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
           color: isCancelled
               ? Colors.red.shade50
               : isArchived
-                  ? Colors.grey.shade50
-                  : null,
+              ? Colors.grey.shade50
+              : null,
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -164,8 +168,8 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                         color: isCancelled
                             ? Colors.red
                             : isArchived
-                                ? Colors.grey
-                                : Colors.green,
+                            ? Colors.grey
+                            : Colors.green,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
@@ -201,7 +205,9 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                           children: [
                             Text(
                               'Tracking: ${order.trackingStatus.name.replaceAllMapped(RegExp(r'[A-Z]'), (m) => ' ${m.group(0)!}').trim()}',
-                              style: const TextStyle(fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                             Text(
                               'Est. ${order.estimatedDelivery.toLocal().toString().split(' ')[0]}',
@@ -245,7 +251,8 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       FilledButton.icon(
-                        onPressed: order.trackingStatus == TrackingStatus.delivered
+                        onPressed:
+                            order.trackingStatus == TrackingStatus.delivered
                             ? null
                             : () => widget.onUpdateTracking(order.id),
                         icon: const Icon(Icons.local_shipping),
@@ -275,8 +282,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       FilledButton.icon(
-                        onPressed: () =>
-                            widget.onArchiveOrder(order.id),
+                        onPressed: () => widget.onArchiveOrder(order.id),
                         icon: const Icon(Icons.archive),
                         label: const Text('Archive'),
                       ),

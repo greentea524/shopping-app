@@ -12,21 +12,27 @@ class OrderLineItem {
   double get subtotal => unitPrice * quantity;
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'unitPrice': unitPrice,
-        'quantity': quantity,
-      };
+    'name': name,
+    'unitPrice': unitPrice,
+    'quantity': quantity,
+  };
 
   factory OrderLineItem.fromJson(Map<String, dynamic> json) => OrderLineItem(
-        name: json['name'] as String,
-        unitPrice: json['unitPrice'] as double,
-        quantity: json['quantity'] as int,
-      );
+    name: json['name'] as String,
+    unitPrice: json['unitPrice'] as double,
+    quantity: json['quantity'] as int,
+  );
 }
 
 enum OrderStatus { completed, cancelled, archived }
 
-enum TrackingStatus { processing, shipped, inTransit, outForDelivery, delivered }
+enum TrackingStatus {
+  processing,
+  shipped,
+  inTransit,
+  outForDelivery,
+  delivered,
+}
 
 class OrderRecord {
   OrderRecord({
@@ -41,7 +47,8 @@ class OrderRecord {
     this.status = OrderStatus.completed,
     DateTime? estimatedDelivery,
     this.trackingStatus = TrackingStatus.processing,
-  }) : estimatedDelivery = estimatedDelivery ?? _calculateDeliveryDate(placedAt, shippingLabel);
+  }) : estimatedDelivery =
+           estimatedDelivery ?? _calculateDeliveryDate(placedAt, shippingLabel);
 
   final String id;
   final DateTime placedAt;
@@ -55,7 +62,10 @@ class OrderRecord {
   final DateTime estimatedDelivery;
   TrackingStatus trackingStatus;
 
-  static DateTime _calculateDeliveryDate(DateTime orderDate, String shippingLabel) {
+  static DateTime _calculateDeliveryDate(
+    DateTime orderDate,
+    String shippingLabel,
+  ) {
     if (shippingLabel.contains('Overnight')) {
       return orderDate.add(const Duration(days: 1));
     } else if (shippingLabel.contains('Express')) {
@@ -84,40 +94,40 @@ class OrderRecord {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'placedAt': placedAt.toIso8601String(),
-        'items': items.map((item) => item.toJson()).toList(),
-        'shippingLabel': shippingLabel,
-        'shippingFee': shippingFee,
-        'subtotal': subtotal,
-        'tax': tax,
-        'total': total,
-        'status': status.name,
-        'estimatedDelivery': estimatedDelivery.toIso8601String(),
-        'trackingStatus': trackingStatus.name,
-      };
+    'id': id,
+    'placedAt': placedAt.toIso8601String(),
+    'items': items.map((item) => item.toJson()).toList(),
+    'shippingLabel': shippingLabel,
+    'shippingFee': shippingFee,
+    'subtotal': subtotal,
+    'tax': tax,
+    'total': total,
+    'status': status.name,
+    'estimatedDelivery': estimatedDelivery.toIso8601String(),
+    'trackingStatus': trackingStatus.name,
+  };
 
   factory OrderRecord.fromJson(Map<String, dynamic> json) => OrderRecord(
-        id: json['id'] as String,
-        placedAt: DateTime.parse(json['placedAt'] as String),
-        items: (json['items'] as List<dynamic>)
-            .map((item) => OrderLineItem.fromJson(item as Map<String, dynamic>))
-            .toList(),
-        shippingLabel: json['shippingLabel'] as String,
-        shippingFee: json['shippingFee'] as double,
-        subtotal: json['subtotal'] as double,
-        tax: json['tax'] as double,
-        total: json['total'] as double,
-        status: OrderStatus.values.firstWhere(
-          (s) => s.name == json['status'] as String,
-          orElse: () => OrderStatus.completed,
-        ),
-        estimatedDelivery: json['estimatedDelivery'] != null
-            ? DateTime.parse(json['estimatedDelivery'] as String)
-            : null,
-        trackingStatus: TrackingStatus.values.firstWhere(
-          (t) => t.name == json['trackingStatus'] as String,
-          orElse: () => TrackingStatus.processing,
-        ),
-      );
+    id: json['id'] as String,
+    placedAt: DateTime.parse(json['placedAt'] as String),
+    items: (json['items'] as List<dynamic>)
+        .map((item) => OrderLineItem.fromJson(item as Map<String, dynamic>))
+        .toList(),
+    shippingLabel: json['shippingLabel'] as String,
+    shippingFee: json['shippingFee'] as double,
+    subtotal: json['subtotal'] as double,
+    tax: json['tax'] as double,
+    total: json['total'] as double,
+    status: OrderStatus.values.firstWhere(
+      (s) => s.name == json['status'] as String,
+      orElse: () => OrderStatus.completed,
+    ),
+    estimatedDelivery: json['estimatedDelivery'] != null
+        ? DateTime.parse(json['estimatedDelivery'] as String)
+        : null,
+    trackingStatus: TrackingStatus.values.firstWhere(
+      (t) => t.name == json['trackingStatus'] as String,
+      orElse: () => TrackingStatus.processing,
+    ),
+  );
 }
