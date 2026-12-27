@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_shop/models/product.dart';
 import 'package:flutter_shop/models/shipping_option.dart';
 import 'package:flutter_shop/services/cart_service.dart';
@@ -193,21 +193,29 @@ class _CartViewState extends State<CartView> {
           const SizedBox(height: 16),
           Text('Shipping', style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 8),
-          for (final option in ShippingOption.values)
-            RadioListTile<ShippingOption>(
-              title: Text(option.label),
-              subtitle: Text(
-                option.fee == 0 ? 'Free' : '\$${option.fee.toStringAsFixed(2)}',
-              ),
-              value: option,
-              groupValue: _shipping,
-              onChanged: (value) {
-                if (value == null) {
-                  return;
-                }
-                _setShipping(value);
-              },
+          RadioGroup<ShippingOption>(
+            groupValue: _shipping,
+            onChanged: (value) {
+              if (value == null) {
+                return;
+              }
+              _setShipping(value);
+            },
+            child: Column(
+              children: [
+                for (final option in ShippingOption.values)
+                  RadioListTile<ShippingOption>(
+                    title: Text(option.label),
+                    subtitle: Text(
+                      option.fee == 0
+                          ? 'Free'
+                          : '\$${option.fee.toStringAsFixed(2)}',
+                    ),
+                    value: option,
+                  ),
+              ],
             ),
+          ),
           const Divider(height: 28),
           Text(
             'Order summary',

@@ -36,6 +36,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   hive: ^2.2.3
   hive_flutter: ^1.1.0
+  # Material widgets left the Flutter SDK for this package; the old
+  # package:flutter/material.dart import is deprecated.
+  material_ui: ^1.14.0
   path_provider: ^2.1.1
   uuid: ^4.0.0
 
