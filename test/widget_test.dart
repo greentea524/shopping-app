@@ -1,9 +1,32 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import 'package:flutter_shop/app.dart';
+import 'package:flutter_shop/services/storage_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    // Hive asks path_provider for a folder, and tests have no platform side to
+    // answer.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => Directory.systemTemp.path,
+        );
+    // Opened in memory first, so StorageService picks up this box and the test
+    // starts with no orders and writes no files.
+    await Hive.openBox<String>('orders_box', bytes: Uint8List(0));
+    await StorageService().initialize();
+  });
+
+  tearDown(Hive.close);
+
   testWidgets('Shop flow supports cart, shipping, and fake purchase', (
     WidgetTester tester,
   ) async {
@@ -14,6 +37,9 @@ void main() {
 
     await tester.tap(find.text('Add').first);
     await tester.pump();
+    // The app shows a spinner for 800 ms before the item lands in the cart.
+    expect(find.text('Cart: 0'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 800));
     expect(find.text('Cart: 1'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('open-cart-button')));
@@ -43,6 +69,8 @@ void main() {
 
     await tester.tap(find.text('History'));
     await tester.pumpAndSettle();
-    expect(find.text('Order #1'), findsOneWidget);
+    final savedOrders = await StorageService().getAllOrders();
+    expect(savedOrders, hasLength(1));
+    expect(find.text('Order #${savedOrders.single.id}'), findsOneWidget);
   });
 }

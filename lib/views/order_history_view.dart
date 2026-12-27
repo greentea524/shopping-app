@@ -153,11 +153,13 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  spacing: 8,
                   children: [
-                    Text(
-                      'Order #${order.id}',
-                      style: Theme.of(context).textTheme.titleMedium,
+                    Expanded(
+                      child: Text(
+                        'Order #${order.id}',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
